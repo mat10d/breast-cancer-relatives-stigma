@@ -29,16 +29,16 @@ The study examines differences in:
 
 ```
 .
-├── README.md                           # This file
-├── analysis_breast_cancer_relatives.R  # Main analysis script
-├── excel_to_csv_converter.R           # Utility script for Excel to CSV conversion
-├── Relatives_22_02_2025.csv           # Source data file
-├── .gitignore                         # Git ignore rules
-└── outputs/                           # Generated outputs (created when running analysis)
-    ├── cohort_tables_*.xlsx           # Cohort comparison tables
-    ├── section*_tables.xlsx           # Analysis tables by section
-    ├── Figure*.pdf                    # Manuscript figures (PDF)
-    └── Figure*.png                    # Manuscript figures (PNG)
+├── README.md                  # This file
+├── analysis.R                 # Main analysis script
+├── .gitignore                 # Git ignore rules
+├── data/                      # Input data
+│   └── Relatives_22_02_2025.csv  # Source data file
+└── results/                   # Generated outputs (gitignored, created when running analysis)
+    ├── cohort_tables_*.xlsx   # Cohort comparison tables
+    ├── section*_tables.xlsx   # Analysis tables by section
+    ├── Figure*.pdf            # Manuscript figures (PDF)
+    └── Figure*.png            # Manuscript figures (PNG)
 ```
 
 ---
@@ -47,7 +47,7 @@ The study examines differences in:
 
 ### Source Data
 
-**File:** `Relatives_22_02_2025.csv`
+**File:** `data/Relatives_22_02_2025.csv`
 
 This dataset contains survey responses from participants collected via REDCap. The data includes:
 
@@ -108,26 +108,31 @@ install.packages(c(
 
 ### Running the Analysis
 
-1. **Set working directory:**
+1. **Navigate to the repository directory:**
 
-```r
-setwd("/path/to/git_repo")
+```bash
+cd /path/to/git_repo
 ```
 
 2. **Run the main analysis script:**
 
+```bash
+Rscript analysis.R
+```
+
+Or in R:
 ```r
-source("analysis_breast_cancer_relatives.R")
+source("analysis.R")
 ```
 
 The script will:
-- Load and preprocess the data
+- Load and preprocess data from `data/`
 - Calculate wealth quintiles using PCA
 - Generate descriptive tables for all analysis sections
 - Perform statistical tests (logistic regression, chi-square, Mann-Whitney U)
 - Create knowledge scores
 - Generate manuscript figures
-- Save all outputs to the working directory
+- Save all outputs to `results/`
 
 ### Expected Outputs
 
@@ -216,32 +221,10 @@ This analysis is fully reproducible. To replicate the results:
 1. Clone this repository
 2. Ensure you have R (version 4.0 or higher recommended)
 3. Install required packages (see Prerequisites)
-4. Run `analysis_breast_cancer_relatives.R`
+4. Navigate to the repository directory
+5. Run `Rscript analysis.R`
 
 The same random seed is not required as the analysis does not involve random processes (except for PCA, which is deterministic given the data).
-
----
-
-## Utility Scripts
-
-### Excel to CSV Converter
-
-The `excel_to_csv_converter.R` script converts Excel output files to CSV format for easier sharing and version control.
-
-**Usage:**
-
-```r
-source("excel_to_csv_converter.R")
-
-# Convert all Excel files in current directory
-convert_excel_to_csv()
-
-# Interactive mode with prompts
-run_conversion()
-
-# Verify converted files
-verify_csv_exports()
-```
 
 ---
 
@@ -255,7 +238,7 @@ Olasehinde O, et al. Understanding Breast Cancer through the eyes of kin: A mixe
 
 ## Data Availability
 
-The de-identified dataset used in this analysis is included in this repository (`Relatives_22_02_2025.csv`).
+The de-identified dataset used in this analysis is included in this repository (`data/Relatives_22_02_2025.csv`).
 
 For questions about data access or study methodology, please contact the Principal Investigator.
 

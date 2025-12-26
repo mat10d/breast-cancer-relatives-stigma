@@ -61,6 +61,7 @@ Desktop.ini
 # Large output directories (can be regenerated)
 csv_exports/
 outputs/
+results/
 
 # Exclude very large data files (>50MB) if any
 # Add specific large files here if needed
