@@ -1,71 +1,23 @@
-# R gitignore
-# Based on https://github.com/github/gitignore/blob/master/R.gitignore
+# Clinical data — NEVER commit (contains PHI)
+*.csv
+*.tsv
+*.sav
+*.xlsx
+*.xls
+*.rds
+*.rda
+*.RData
 
-# History files
+# R artifacts
 .Rhistory
-.Rapp.history
-
-# Session Data files
 .RData
-
-# User-specific files
-.Ruserdata
-
-# Example code in package build process
-*-Ex.R
-
-# Output files from R CMD build
-/*.tar.gz
-
-# Output files from R CMD check
-/*.Rcheck/
-
-# RStudio files
 .Rproj.user/
-*.Rproj
 
-# produced vignettes
-vignettes/*.html
-vignettes/*.pdf
-
-# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
-.httr-oauth
-
-# knitr and R markdown default cache directories
-*_cache/
-/cache/
-
-# Temporary files created by R markdown
-*.utf8.md
-*.knit.md
-
-# R Environment Variables
-.Renviron
-
-# Translation temp files
-po/*~
-
-# RStudio Connect folder
-rsconnect/
-
-# MacOS files
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Windows files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-
-# Large output directories (can be regenerated)
-csv_exports/
-outputs/
+# Results
 results/
+*.pdf
+*.png
 
-# Exclude very large data files (>50MB) if any
-# Add specific large files here if needed
-# example_large_file.csv
-
-# Keep important output files by unignoring them
-# !important_figure.pdf
+# OS
+.DS_Store
+Thumbs.db
